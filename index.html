@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metehan Görmez · Software Engineer</title>
+<meta name="description" content="Metehan Görmez builds Flutter apps on the App Store and Google Play, .NET systems for factory floors, and EnerVision, an AI-assisted wind turbine panel that connects to SCADA.">
+<meta property="og:title" content="Metehan Görmez · Software Engineer">
+<meta property="og:description" content="Four apps on the stores, factory software on four production lines, and an AI + SCADA wind turbine project.">
+<meta property="og:url" content="https://metehangormez.software">
+<link rel="icon" href="./dortluk.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a maker's portfolio — concrete, proud of shipped things, no buzzwords.
+   IDEA: a phone home screen / store shelf: his real app icons are the heroes of the page.
+   PICTURE: the four real icons laid out as a 2x2 grid (a nod to Dörtlük) on the cobalt hero; each project gets a coloured stage with its icon.
+   COLOUR and TYPE: cobalt field, white ground, each project borrows its own icon's colour; Archivo 800 titles, Figtree body.
+   LAYOUT: hero → facts → featured projects as alternating case studies → apps → work timeline → recognition/skills → contact. */
+:root{color-scheme:light dark;
+  --cobalt:#2443d6;--cobalt-2:#1b34ab;
+  --bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#141824,#eef0f6);
+  --muted:light-dark(#596075,#a7aec3);--line:light-dark(#e3e6ee,#242b40);
+  --soft:light-dark(#f2f4fa,#151b2d);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+.sub{color:var(--muted);max-width:60ch;margin-top:12px}
+.head{margin-bottom:clamp(28px,4vw,48px)}
+
+/* hero */
+.hero{background:var(--cobalt);color:#fff;padding-top:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+nav .me{font:800 18px Archivo,sans-serif;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:0 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;opacity:.85;display:inline-block;padding:12px 0}
+nav ul a:hover{opacity:1;text-decoration:underline}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(40px,6vw,80px) 0 clamp(48px,6vw,88px)}
+.hero p.lede{font-size:clamp(18px,1.8vw,21px);line-height:1.5;margin-top:20px;max-width:46ch;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #fff;color:#fff}
+.btn.solid{background:#fff;color:var(--cobalt)}
+.btn:hover{background:var(--sun);border-color:var(--sun);color:#141824}
+.btn svg{width:20px;height:20px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);max-width:420px;justify-self:end;width:100%}
+.shelf a{display:block;text-decoration:none;color:#fff;text-align:center;font-size:14px;font-weight:500;animation:drop .6s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*90ms)}
+.shelf img{width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 10px 0 var(--cobalt-2),0 18px 40px rgba(0,0,0,.25);transition:transform .2s}
+.shelf a:nth-child(4) img{transform:rotate(5deg)}
+.shelf a:hover img{transform:translateY(-4px)}
+.shelf span{display:block;margin-top:12px;opacity:.9}
+@keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.shelf a{animation:none}.shelf img{transition:none}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.facts div{padding:28px max(2vw,14px);border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:800 clamp(26px,3vw,36px)/1.1 Archivo,sans-serif}
+.facts span{color:var(--muted);font-size:15px;display:block;margin-top:6px}
+
+/* case studies */
+.cases{display:grid;gap:clamp(56px,8vw,112px)}
+.case{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.case:nth-child(even) .stage{order:2}
+.stage{border-radius:24px;padding:clamp(28px,4vw,48px);color:#fff;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:sticky;top:24px}
+.stage img{width:min(150px,40%);border-radius:22%;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.stage svg{width:100%;height:auto;max-height:240px}
+.stage .what{font:600 15px/1.4 Figtree,sans-serif;opacity:.9}
+.case .kind{color:var(--muted);font-weight:600;font-size:15px;margin-bottom:8px}
+.case p.intro{margin-top:14px;font-size:18px;max-width:58ch}
+.case h4{font:800 16px Archivo,sans-serif;margin:26px 0 8px}
+.case ul{margin:0;padding-left:1.15em;max-width:62ch}
+.case li{margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tags span{font-size:14px;background:var(--soft);padding:4px 11px;border-radius:7px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.pill:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.pill svg{width:16px;height:16px}
+
+/* work */
+.soft{background:var(--soft)}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:40px}
+.timeline>li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 32px}
+.when{color:var(--muted);font-weight:600;white-space:nowrap}
+.org{color:var(--muted);margin-top:2px}
+.timeline ul{margin:12px 0 0;padding-left:1.15em;max-width:68ch}
+.timeline ul li{margin:7px 0}
+
+/* recognition / skills */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px)}
+.list{list-style:none;margin:24px 0 0;padding:0}
+.list li{padding:16px 0;border-bottom:1px solid var(--line)}
+.list strong{display:block}
+.list span{color:var(--muted)}
+.skills{display:grid;gap:22px;margin-top:24px}
+.skills h3{font-size:17px;margin-bottom:6px}
+.skills p{color:var(--muted)}
+
+footer.hero{padding-bottom:36px;padding-top:clamp(56px,8vw,104px)}
+footer .lede{max-width:48ch}
+footer .small{margin-top:56px;opacity:.75;font-size:15px}
+
+@media(max-width:900px){
+  .hgrid{grid-template-columns:minmax(0,1fr)}
+  .shelf{justify-self:start;grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div:nth-child(2){border-right:0}
+  .facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .case{grid-template-columns:minmax(0,1fr)}
+  .case:nth-child(even) .stage{order:0}
+  .stage{position:static;min-height:0}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px}
+  .timeline>li{grid-template-columns:minmax(0,1fr)}
+  .facts div{padding:20px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="me" href="#top">Metehan Görmez</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hgrid" id="top">
+      <div>
+        <h1>I build software people use, from factory floors to phone screens.</h1>
+        <p class="lede">I'm Metehan, a computer engineering student at Manisa Celal Bayar University. I've shipped four apps to the App Store and Google Play on my own, built quality-control software for a car-parts factory, and wrote the software for EnerVision, a wind turbine panel that connects to SCADA and predicts faults with an AI model we trained ourselves.</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn" href="https://github.com/metehangormez">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/metehan-g%C3%B6rmez-35983b272">LinkedIn</a>
+        </div>
+      </div>
+      <div class="shelf" id="shelf" aria-label="My published apps"></div>
+    </div>
+  </div>
+</header>
+
+<section aria-label="At a glance">
+  <div class="wrap facts">
+    <div><b>4 apps</b><span>designed, built and published on my own</span></div>
+    <div><b>4 lines</b><span>of a production plant running my QC, kaizen and audit apps</span></div>
+    <div><b>96%</b><span>average good-part yield at the client plant using Insight QC</span></div>
+    <div><b>Stage 2</b><span>TÜBİTAK BiGG, reached with EnerVision</span></div>
+  </div>
+</section>
+
+<main>
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="head">
+        <h2>Projects</h2>
+        <p class="sub">Each one is live, in use, or recognised by a jury. What it does, what I did, and what it's built with.</p>
+      </div>
+      <div class="cases" id="cases"></div>
+    </div>
+  </section>
+
+  <section class="band soft" id="work">
+    <div class="wrap">
+      <div class="head"><h2>Experience</h2></div>
+      <ol class="timeline" id="jobs"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap two">
+      <div>
+        <h2>Recognition</h2>
+        <ul class="list" id="awards"></ul>
+        <h2 style="margin-top:64px">Education</h2>
+        <ul class="list">
+          <li><strong>Manisa Celal Bayar University</strong><span>B.Sc. Computer Engineering, expected 2028</span></li>
+          <li><strong>Udemy</strong><span>C# and Flutter courses</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <div class="skills" id="skillList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="hero band" id="contact">
+  <div class="wrap">
+    <h2>Let's build something</h2>
+    <p class="lede">I'm looking for internships and junior software engineering roles. Email me or message me on LinkedIn.</p>
+    <div class="cta">
+      <a class="btn solid" href="mailto:gormezsmetehan@gmail.com">gormezsmetehan@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/metehan-g%C3%B6rmez-35983b272">LinkedIn</a>
+      <a class="btn" href="https://github.com/metehangormez">GitHub</a>
+    </div>
+    <p class="small">© 2026 Metehan Görmez · metehangormez.software</p>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ios = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg>';
+  const play = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8-9.6-9.8Zm10.6 10.8 2.7 2.8-11.4 6.5 8.7-9.3Zm0-2L5.5 1.7l11.4 6.5-2.7 2.8Zm3.9-2 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3-3 3-2.8Z"/></svg>';
+  const gh = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
+
+  const turbine = `<svg viewBox="0 0 320 220" aria-hidden="true">
+    <rect x="178" y="28" width="130" height="164" rx="14" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/>
+    <text x="192" y="54" fill="#fff" font-size="12" font-family="Figtree,sans-serif" opacity=".8">SCADA live</text>
+    <polyline points="192,104 210,92 226,98 242,74 258,82 274,62 294,70" fill="none" stroke="#9ff0c9" stroke-width="2.5"/>
+    <text x="192" y="132" fill="#fff" font-size="11" font-family="Figtree,sans-serif" opacity=".75">Rotor speed</text>
+    <rect x="192" y="140" width="102" height="6" rx="3" fill="rgba(255,255,255,.2)"/><rect x="192" y="140" width="70" height="6" rx="3" fill="#9ff0c9"/>
+    <text x="192" y="166" fill="#fff" font-size="11" font-family="Figtree,sans-serif" opacity=".75">Fault risk</text>
+    <rect x="192" y="174" width="102" height="6" rx="3" fill="rgba(255,255,255,.2)"/><rect x="192" y="174" width="86" height="6" rx="3" fill="#ffd23f"/>
+    <path d="M78 212 L84 92 L92 92 L98 212 Z" fill="#fff" opacity=".95"/>
+    <g transform="translate(88 88)"><circle r="7" fill="#fff"/>
+      <g fill="#fff"><path d="M-3 0 L0 -74 L4 -2 Z"/><path d="M-3 0 L0 -74 L4 -2 Z" transform="rotate(120)"/><path d="M-3 0 L0 -74 L4 -2 Z" transform="rotate(240)"/></g></g>
+    <line x1="118" y1="96" x2="176" y2="96" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 5" stroke-width="2"/>
+  </svg>`;
+
+  const shelf = [
+    ['astro-blast','Astro Blast','https://play.google.com/store/apps/details?id=com.astroblast.astro'],
+    ['dortluk','Dörtlük','https://play.google.com/store/apps/details?id=com.dortluk.dortluk'],
+    ['fnk-academy','FNK Academy','https://play.google.com/store/apps/details?id=com.fnkacademy.fnk_academy'],
+    ['casus-kim','Casus Kim?','https://apps.apple.com/app/id6821574871']
+  ];
+  document.getElementById('shelf').innerHTML = shelf.map(([img,n,u],i) =>
+    `<a href="${esc(u)}" style="--i:${i}"><img src="./${img}.webp" alt="${esc(n)} app icon" width="256" height="256"><span>${esc(n)}</span></a>`).join('');
+
+  const cases = [
+    { kind:'Team project · AI, SCADA and wind energy', name:'EnerVision', bg:'#14614c', art:turbine,
+      intro:'An AI-assisted monitoring and control panel for wind turbines. It connects to SCADA, reads live turbine data and warns operators about likely faults before they happen, taking weather conditions into account.',
+      did:['Wrote all of the software and was responsible for the software side of the team.',
+           'Trained our own AI model for fault prediction, using turbine data together with weather conditions.',
+           'Built the alerting flow that warns operators early, and the live SCADA dashboard.',
+           'Reached stage 2 of the TÜBİTAK BiGG entrepreneurship programme.',
+           'An earlier version placed 4th at the Aydem Perakende Innovative Ideas Camp (2025).'],
+      tags:['Own-trained AI model','Fault prediction','SCADA','Weather data','Alerting','Dashboard'], links:[] },
+    { kind:'Mobile game · Google Play', name:'Astro Blast: Göktaşı Avı', bg:'#3a1d6e', img:'astro-blast',
+      intro:'A one-finger space arcade game. Swipe to steer, your ship fires on its own: shoot each asteroid until its number hits zero, split big rocks into smaller ones and collect crystals before the station’s shield runs out.',
+      did:['Sector-by-sector progression from Moon Orbit to the Galactic Centre, with clear, survive, collect and boss levels.',
+           'Three-star scoring and crystal rewards; you upgrade your ship as levels get harder.',
+           'Five power-ups: Rapid Fire, Shotgun, Laser, Shield and Bomb.',
+           'Built it in Flutter; all the visuals and the music are my own.'],
+      tags:['Flutter','Game design','Original music','Android'], links:[['Google Play','https://play.google.com/store/apps/details?id=com.astroblast.astro',play]] },
+    { kind:'Word puzzle · iOS and Android', name:'Dörtlük: Kelime Bulmacası', bg:'#c79a2e', img:'dortluk',
+      intro:'Sixteen words, four hidden groups, four mistakes allowed. A word puzzle written for Turkish from the ground up, where some words look like they fit more than one group.',
+      did:['Groups get harder from yellow to purple; purple is usually wordplay.',
+           'A “one away” hint when three of your four picks are right.',
+           'Level packs from Warm-up onwards, with puzzle data shipped as local JSON assets.',
+           'All visuals, illustrations and sound are my own; custom painter animations.'],
+      tags:['Flutter','Provider','CustomPainter','JSON assets'],
+      links:[['App Store','https://apps.apple.com/app/id6822083942',ios],['Google Play','https://play.google.com/store/apps/details?id=com.dortluk.dortluk',play]] },
+    { kind:'Party game · iOS', name:'Casus Kim? Parti Oyunu', bg:'#a8322c', img:'casus-kim',
+      intro:'A social deduction game for one phone and a group of friends. Everyone sees the same secret word except the spy; you take turns asking questions, then vote.',
+      did:['Pass-the-phone flow with private card reveals, so no one sees another player’s card.',
+           'Ask questions in turns: too obvious and the spy guesses the word, too vague and you become the suspect. Vote when time runs out.',
+           'All visuals, illustrations and sound are my own. Rated 5.0 on the App Store.'],
+      tags:['Flutter','Provider','Custom animation'], links:[['App Store','https://apps.apple.com/app/id6821574871',ios]] },
+    { kind:'Education · iOS and Android', name:'FNK Academy', bg:'#1d1e22', img:'fnk-academy',
+      intro:'An English learning app that starts from where Turkish speakers actually struggle, instead of one curriculum translated into forty languages.',
+      did:['Lessons built around the mistakes Turkish speakers make most.',
+           'Published on both stores; 5-star average from its first 15 ratings.',
+           'Handled store listings and Apple Search Ads campaigns myself.'],
+      tags:['Flutter','Provider','iOS','Android'],
+      links:[['App Store','https://apps.apple.com/tr/app/fnk-academy/id6805002165',ios],['Google Play','https://play.google.com/store/apps/details?id=com.fnkacademy.fnk_academy',play]] },
+    { kind:'Enterprise · WEUNIQUE AI', name:'Insight QC and factory apps', bg:'#2443d6',
+      art:`<svg viewBox="0 0 320 200" aria-hidden="true"><g font-family="Figtree,sans-serif" fill="#fff">
+        <text x="0" y="22" font-size="13" opacity=".8">Good parts, client plant</text>
+        <text x="0" y="78" font-size="58" font-weight="700">96%</text>
+        <rect x="0" y="104" width="320" height="14" rx="7" fill="rgba(255,255,255,.2)"/><rect x="0" y="104" width="307" height="14" rx="7" fill="#9ff0c9"/>
+        <text x="0" y="156" font-size="13" opacity=".8">Lines running the apps</text>
+        ${[0,1,2,3].map(i=>`<rect x="${i*82}" y="168" width="70" height="26" rx="6" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.5)"/><text x="${i*82+20}" y="186" font-size="13">Line ${i+1}</text>`).join('')}</g></svg>`,
+      intro:'Quality-control software for an automotive parts manufacturer, connected to the client’s SAP and MES systems.',
+      did:['Built Insight QC, a full-stack quality tool talking to SAP and MES through REST and SOAP microservices.',
+           'It helped the plant lower its defect rate; average yield reached 96% good parts.',
+           'Built kaizen, audit and quality-control apps now used on 4 production lines.',
+           'Shipped the audit app cross-platform with .NET MAUI so it runs on the factory’s tablets.'],
+      tags:['C#','.NET N-tier','Dapper','REST / SOAP','SAP','MES','.NET MAUI','MVVM'], links:[] },
+    { kind:'Website · Student community', name:'UGİTEK website', bg:'#0f5f8a',
+      art:`<svg viewBox="0 0 320 180" aria-hidden="true"><rect x="0" y="0" width="320" height="180" rx="12" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.4)"/>
+        <circle cx="18" cy="16" r="4" fill="#fff" opacity=".6"/><circle cx="32" cy="16" r="4" fill="#fff" opacity=".6"/><circle cx="46" cy="16" r="4" fill="#fff" opacity=".6"/>
+        <rect x="20" y="44" width="160" height="16" rx="4" fill="#fff"/><rect x="20" y="70" width="230" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="20" y="86" width="200" height="8" rx="4" fill="#fff" opacity=".5"/>
+        <rect x="20" y="114" width="86" height="30" rx="15" fill="#ffd23f"/></svg>`,
+      intro:'The official website of UGİTEK, the entrepreneurship and technology community at Manisa Celal Bayar University.',
+      did:['Built the site in JavaScript; the source is on my GitHub.'],
+      tags:['JavaScript','HTML','CSS'], links:[['Source on GitHub','https://github.com/metehangormez/ugitek-web',gh]] }
+  ];
+
+  document.getElementById('cases').innerHTML = cases.map(c => `
+    <article class="case" id="${esc(c.name.toLowerCase().replace(/[^a-z]+/g,'-'))}">
+      <div class="stage" style="background:${c.bg}">
+        ${c.img ? `<img src="./${c.img}.webp" alt="${esc(c.name)} icon" width="256" height="256">` : c.art}
+      </div>
+      <div>
+        <p class="kind">${esc(c.kind)}</p>
+        <h3>${esc(c.name)}</h3>
+        <p class="intro">${esc(c.intro)}</p>
+        <h4>What I built</h4>
+        <ul>${c.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+        <div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        ${c.links.length ? `<div class="links">${c.links.map(([n,u,ic]) => `<a class="pill" href="${esc(u)}">${ic}${esc(n)}</a>`).join('')}</div>` : ''}
+      </div>
+    </article>`).join('');
+
+  const jobs = [
+    { when:'Jul – Oct 2026', role:'Junior Software Engineer', org:'WEUNIQUE AI',
+      pts:['Built quality-control, kaizen and audit applications used on 4 production lines in a client factory.',
+           'Shipped a cross-platform .NET MAUI audit app running on the factory’s tablets.',
+           'Worked across clean architecture, API integrations, database management and MVVM.'] },
+    { when:'Mar – Jun 2026', role:'Software Engineering Intern', org:'WEUNIQUE AI',
+      pts:['Built Insight QC, a full-stack quality tool integrated with the client’s SAP and MES systems through REST and SOAP microservices.',
+           'Helped the client lower its defect rate on vehicle parts; average yield reached 96% good parts.',
+           'C#, .NET N-tier architecture, Dapper ORM.'] },
+    { when:'Ongoing', role:'Independent app developer', org:'App Store and Google Play',
+      pts:['Designed, built and published FNK Academy, Dörtlük, Casus Kim? and Astro Blast in Flutter.',
+           'Run the whole cycle alone: design, illustration, music and sound, development, store listings and ads.'] }
+  ];
+  document.getElementById('jobs').innerHTML = jobs.map(j => `
+    <li><div class="when">${esc(j.when)}</div>
+      <div><h3>${esc(j.role)}</h3><div class="org">${esc(j.org)}</div>
+        <ul>${j.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></li>`).join('');
+
+  const awards = [
+    ['TÜBİTAK BiGG', 'EnerVision advanced to stage 2'],
+    ['Aydem Perakende Innovative Ideas Camp, 2025', '4th place with our AI-assisted, SCADA-integrated wind turbine panel'],
+    ['TÜBİTAK 2209-A', 'Team proposal accepted: AI-powered smart irrigation for agriculture']
+  ];
+  document.getElementById('awards').innerHTML = awards.map(([a,b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('');
+
+  const skills = [
+    ['Backend', 'C#, .NET, ASP.NET MVC, N-tier and clean architecture, Dapper, SQL, REST and SOAP services'],
+    ['Mobile', 'Flutter, Dart, Provider, CustomPainter animation, .NET MAUI, MVVM'],
+    ['Industrial integration', 'SAP and MES integration, SCADA data, factory-floor tablet apps'],
+    ['Web and scripting', 'JavaScript, HTML, CSS, Python'],
+    ['Shipping', 'App Store Connect, Google Play Console, in-app subscriptions, Apple Search Ads'],
+    ['AI', 'Training our own fault-prediction model with turbine and weather data'],
+    ['Making', 'App icons, illustrations, music and sound effects for my own games']
+  ];
+  document.getElementById('skillList').innerHTML = skills.map(([h,t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
